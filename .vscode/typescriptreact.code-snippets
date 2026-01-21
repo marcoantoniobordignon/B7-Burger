@@ -1,0 +1,25 @@
+{
+  "Componente TSX Básico": {
+    "prefix": "tsxcomp",
+    "body": [
+      "import React from 'react';",
+      "",
+      "type ${1:Props} = {",
+      "  ${2:children}?: React.ReactNode;",
+      "  ${3:otherProp}?: string;",
+      "};",
+      "",
+      "const ${4:ComponentName}: React.FC<${1:Props}> = ({ ${2:children}, ${3:otherProp} }) => {",
+      "  return (",
+      "    <div>",
+      "      ${5:// conteúdo do componente}",
+      "      {${2:children}}",
+      "    </div>",
+      "  );",
+      "};",
+      "",
+      "export default ${4:ComponentName};"
+    ],
+    "description": "Gera um componente funcional React em TypeScript (TSX) com tipagem de props e export default."
+  }
+}

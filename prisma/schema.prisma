@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Burger {
+  id            Int     @id @default(autoincrement())
+  name          String
+  category      String  @default("Tradicional")
+  price         Float
+  promotion     Boolean
+  description   String?
+  quantity      Int
+  client        ClientOnBurger[]
+}
+
+model Client {
+  id          Int       @id @default(autoincrement())
+  name        String
+  email       String
+  age         Int
+  burger      ClientOnBurger[]
+}
+
+model ClientOnBurger {
+  idBuy              Int        @id @default(autoincrement())
+  dateBuy            DateTime   @default(now())
+  buyer              Client     @relation(fields: [buyerId], references: [id])
+  buyerId            Int
+  purchasedBurger    Burger     @relation(fields: [burgerId], references: [id])
+  burgerId           Int
+}
+
